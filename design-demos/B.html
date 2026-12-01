@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5a927">
+<title>翠湖西路｜我们走过的昆明</title>
+<style>
+  :root {
+    color-scheme: light;
+    --marigold: #f5a927;
+    --ink: #251b14;
+    --brick: #8e301e;
+    --paper: #fff4d9;
+    --line: #c78b28;
+    --gutter: clamp(12px, 4.1vw, 20px);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--marigold);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body:has(dialog[open]) { overflow: hidden; }
+  h1, h2, h3, p, figure, ol { margin: 0; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { color: inherit; font: inherit; cursor: pointer; }
+
+  :focus-visible {
+    outline: 3px solid #154675;
+    outline-offset: 3px;
+  }
+
+  .issue {
+    width: min(100%, 460px);
+    margin-inline: auto;
+    padding: 17px var(--gutter) 17px;
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .025em;
+  }
+
+  .brand svg { flex: none; }
+  .edition { font-size: 11px; font-weight: 600; }
+
+  .cover-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 0 11px;
+  }
+
+  .district {
+    font-size: 29px;
+    font-weight: 850;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+  }
+
+  .theme {
+    padding: 3px 7px;
+    border: 1px solid currentColor;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .cover-image {
+    height: clamp(359px, 103vw, 410px);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #065c8f;
+  }
+
+  .cover-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 54% 50%;
+  }
+
+  .cover-image::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, #0b253d85 0%, #0b253d40 26%, #0b253d00 57%);
+    content: "";
+    pointer-events: none;
+  }
+
+  h1 {
+    position: absolute;
+    z-index: 1;
+    top: 18px;
+    inset-inline: 14px;
+    color: #fffdf3;
+    font-size: clamp(29px, 9.5vw, 40px);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -.045em;
+    text-wrap: nowrap;
+    text-shadow: 0 1px 11px #15314e3d;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+    min-height: 32px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .photo-credit { color: #4c341d; }
+
+  .pocket {
+    position: relative;
+    margin-top: 5px;
+    padding: 14px 14px 13px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px 0 2px 2px;
+  }
+
+  .pocket::after {
+    position: absolute;
+    right: -1px;
+    top: -1px;
+    width: 23px;
+    height: 23px;
+    background: linear-gradient(45deg, #efc478 0 47%, var(--line) 48% 51%, var(--marigold) 52%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .pocket h2 {
+    color: var(--brick);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .06em;
+  }
+
+  .spoken {
+    margin: 6px 0 12px;
+    font-family: "Songti SC", "Noto Serif CJK SC", serif;
+    font-size: clamp(16px, 4.8vw, 19px);
+    font-weight: 750;
+    line-height: 1.38;
+  }
+
+  .open-pocket {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 2px;
+    color: #fff9e9;
+    background: var(--brick);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .open-pocket:hover { background: #702717; }
+
+  .route {
+    margin-top: 14px;
+    padding-top: 9px;
+    border-top: 1px dashed #916020;
+  }
+
+  .route-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .route-label span {
+    color: #573816;
+    font-weight: 550;
+  }
+
+  .stops {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    margin-top: 6px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .stops::before {
+    flex: 1;
+    order: 1;
+    border-top: 1px solid #9a601d;
+    content: "";
+  }
+
+  .stops li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  .stops li:last-child { order: 2; }
+  .stop-number {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: #50260f;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 460px);
+    max-width: none;
+    max-height: min(92dvh, 760px);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-top: 5px solid var(--brick);
+    border-radius: 8px 8px 0 0;
+    color: var(--ink);
+    background: var(--paper);
+    overscroll-behavior: contain;
+  }
+
+  dialog[open] { animation: unfold 200ms ease-out; }
+  dialog::backdrop { background: #2d2017a8; }
+
+  @keyframes unfold {
+    from { transform: translateY(24px); opacity: .65; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .note-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 17px 11px;
+    border-bottom: 1px solid #d5b985;
+    background: var(--paper);
+  }
+
+  .note-head h2 { font-size: 19px; }
+
+  .close-note {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #b79766;
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .close-note:hover { background: #f0dcb4; }
+
+  .note-body { padding: 18px 17px 25px; }
+  .note-body h3 {
+    margin: 0 0 6px;
+    color: var(--brick);
+    font-size: 13px;
+  }
+
+  .note-body p {
+    margin: 0 0 15px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .note-body .spoken { font-size: 19px; }
+  .note-body img { display: block; width: 100%; margin-top: 9px; }
+  .note-body .sources {
+    margin: 12px 0 0;
+    color: #68452f;
+    font-size: 11px;
+  }
+  .sources a { color: inherit; text-underline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="issue">
+  <header class="masthead">
+    <p class="brand">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.5" stroke="currentColor"/>
+        <path d="m13.8 5.9-2 6-5.9 2.2L8 8.2l5.8-2.3Z" stroke="currentColor" stroke-linejoin="round"/>
+        <path d="m13.8 5.9-2 6-3.8-3.7 5.8-2.3Z" fill="currentColor"/>
+      </svg>
+      我们走过的昆明
+    </p>
+    <p class="edition">本周一条线</p>
+  </header>
+
+  <section aria-labelledby="cover-title">
+    <div class="cover-top">
+      <p class="district">翠湖西路</p>
+      <p class="theme">建筑与人物</p>
+    </div>
+    <figure>
+      <div class="cover-image">
+        <img src="academy.jpg" alt="蓝天下的讲武堂旧址，金黄色的门楼掩映在树木间">
+        <h1 id="cover-title">湖边这栋黄房子，<br>以前是做什么的？</h1>
+      </div>
+      <figcaption>
+        <span>讲武堂旧址 · 翠湖西路 22 号</span>
+        <span class="photo-credit">摄影 源義信</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="pocket" aria-labelledby="say-title">
+    <h2 id="say-title">到现场，可以这样讲</h2>
+    <p class="spoken">“你看，那座黄色的大房子，<br>以前是一所学校。”</p>
+    <button class="open-pocket" type="button" aria-haspopup="dialog">
+      打开口袋讲稿
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 5.5c3.8-.7 6.6.1 9 2.1 2.4-2 5.2-2.8 9-2.1v13.1c-3.8-.7-6.6.1-9 2.1-2.4-2-5.2-2.8-9-2.1V5.5ZM12 7.6v13.1"/>
+        <path d="M6 9.5c1.2 0 2.2.2 3 .7m6 .1c.8-.5 1.8-.7 3-.7"/>
+      </svg>
+    </button>
+  </section>
+
+  <section class="route" aria-labelledby="route-title">
+    <p class="route-label"><strong id="route-title">计划停留</strong><span>已走路段 · 暂无</span></p>
+    <ol class="stops">
+      <li><span class="stop-number" aria-hidden="true">1</span>认一认翠湖西路</li>
+      <li><span class="stop-number" aria-hidden="true">2</span>讲武堂旧址</li>
+    </ol>
+  </section>
+</main>
+
+<dialog aria-labelledby="note-title">
+  <header class="note-head">
+    <h2 id="note-title">翠湖西路的口袋讲稿</h2>
+    <form method="dialog">
+      <button class="close-note" type="submit" aria-label="关闭口袋讲稿" autofocus>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="m4 4 10 10M14 4 4 14"/>
+        </svg>
+      </button>
+    </form>
+  </header>
+  <div class="note-body">
+    <section aria-labelledby="look-title">
+      <h3 id="look-title">01　认一认翠湖西路</h3>
+      <p>先找翠湖，再看路对面。问孩子：“你看见哪一栋黄色的房子？”</p>
+    </section>
+    <section aria-labelledby="tell-title">
+      <h3 id="tell-title">02　讲武堂旧址</h3>
+      <p class="spoken">“你看，那座黄色的大房子，以前是一所学校。有个叫朱德的人，从四川来到昆明，就在这里上过学。”</p>
+      <p>讲武堂是 1909 年开学的一所军事学校，在翠湖西路 22 号，与翠湖公园隔路相望。</p>
+    </section>
+    <section aria-labelledby="map-title">
+      <h3 id="map-title">看看这两个地方</h3>
+      <img src="map.svg" alt="翠湖西路和周边地图，翠湖公园与讲武堂旧址隔路相望">
+    </section>
+    <p class="sources">
+      <a href="https://www.yunnanmilitaryacademymuseum.com/intro" target="_blank" rel="noopener">讲武堂历史博物馆</a>　
+      <a href="https://www.ynrd.gov.cn/html/2021/bainiandangshi_0621/12886.html" target="_blank" rel="noopener">云南人大</a>　
+      摄影 源義信 / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+    </p>
+  </div>
+</dialog>
+
+<script>
+  const openPocket = document.querySelector(".open-pocket");
+  const note = document.querySelector("dialog");
+
+  openPocket.addEventListener("click", () => note.showModal());
+  note.addEventListener("close", () => openPocket.focus());
+</script>
+</body>
+</html>

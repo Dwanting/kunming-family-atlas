@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我们走过的昆明 · 勘路图册</title>
+<style>
+:root{color:#194741;background:#f2f2e8;font:14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #c0602e;outline-offset:3px}
+main{min-height:100dvh;display:flex;flex-direction:column}
+header{color:#faf8e8;background:#164640;padding:19px 21px 14px}
+.brand{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.09em;padding-bottom:9px;border-bottom:1px solid #9db6a180}
+header h1{font-size:36px;letter-spacing:-.07em;line-height:1.18;margin:12px 0 0}header p{color:#c2d8cc;font-size:12px;margin:4px 0 0}
+.map{position:relative;background:#e8eee3;flex:1;min-height:340px;overflow:hidden}
+.sheet{position:absolute;left:0;top:50%;width:100%;aspect-ratio:420/475;transform:translateY(-50%)}
+.sheet img{display:block;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:transparent;border-radius:50%;font-size:0}
+.pin:hover{background:#124d4426}.pin.first{left:43.7%;top:24.8%}.pin.second{left:44.9%;top:48.1%}
+.north{position:absolute;top:15px;right:16px;background:#f8f6e8;border:1px solid #627d75;text-align:center;width:36px;padding:2px;font:700 11px Georgia,serif}.north svg{display:block;width:19px;height:23px;margin:auto}
+.legend{position:absolute;left:12px;bottom:12px;background:#faf8ed;border:1px solid #a6b7a9;padding:8px 10px;font-size:11px}
+.legend span{display:inline-block;width:20px;border-top:3px dashed #087872;margin-right:7px;vertical-align:middle}
+.credit{position:absolute;bottom:3px;right:5px;color:#32554b;font-size:9px;background:#f1f3e6db;padding:1px 3px}
+.story{background:#faf7e9;border-top:2px solid #164640;padding:16px 20px 17px;display:grid;grid-template-columns:1fr 62px;gap:9px}
+.story p{font-size:11px;margin:0 0 4px;color:#416c62}.story h2{font-size:21px;line-height:1.35;margin:0}
+.story img{width:62px;height:66px;object-fit:cover;align-self:center;border-radius:2px}
+.story button{grid-column:1/-1;background:#164640;color:#fffdf2;border:0;padding:12px;text-align:left;min-height:46px;display:flex;justify-content:space-between}
+footer{display:flex;justify-content:space-between;gap:9px;padding:10px 20px;border-top:1px solid #a6b7a9;font-size:11px;color:#476b63}
+dialog{width:calc(100% - 25px);max-height:calc(100dvh - 35px);padding:0;border:1px solid #164640;background:#faf7e9;color:#194741}dialog::backdrop{background:#163b36aa}
+dialog img{width:100%;height:145px;object-fit:cover}dialog .panel{padding:20px}
+dialog h2{margin:0 0 8px;font-size:24px}dialog p{margin:8px 0 15px}
+form{display:flex;justify-content:flex-end;padding:10px 13px}form button{color:#194741;background:transparent;border:1px solid #75948a;padding:5px 12px}
+a{color:inherit}
+@media(max-width:340px){header h1{font-size:31px}.story h2{font-size:18px}}
+</style>
+<main>
+<header>
+  <div class="brand"><span>✧　我们走过的昆明</span><span>昆明 · 五华</span></div>
+  <h1>翠湖西路</h1><p>本周一条线　／　建筑与人物</p>
+</header>
+<div class="map">
+  <div class="sheet"><img src="map.svg" alt="翠湖西路实地地图"><button class="pin first" data-stop="first" aria-label="认一认翠湖西路"></button><button class="pin second" data-stop="story" aria-label="讲武堂旧址"></button></div>
+  <div class="north">北<svg viewBox="0 0 19 23" aria-hidden="true"><path d="M9.5 2 17 21l-7.5-5L2 21Z" fill="#194741"/><path d="M9.5 2v14L2 21Z" fill="#91b5a5"/></svg></div>
+  <div class="legend"><span></span>本周路线</div>
+  <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+</div>
+<article class="story">
+  <div><p>本周故事</p><h2>湖边这栋黄房子，<br>以前是做什么的？</h2></div>
+  <img src="academy.jpg" alt="讲武堂旧址">
+  <button data-stop="story">打开故事 <span aria-hidden="true">↗</span></button>
+</article>
+<footer><span>两处停留</span><span>已走路段 · 暂无</span></footer>
+</main>
+<dialog aria-labelledby="title">
+  <form method="dialog"><button type="submit" aria-label="关闭预览">关闭</button></form>
+  <img src="academy.jpg" alt="讲武堂旧址实景">
+  <div class="panel"><h2 id="title"></h2><p id="copy"></p><a href="https://www.yunnanmilitaryacademymuseum.com/intro" target="_blank" rel="noopener">资料出处</a></div>
+</dialog>
+<script>
+const preview = document.querySelector('dialog');
+const details = {
+  first:['认一认翠湖西路','在地图上找到翠湖和讲武堂。到路边看一看，湖和黄房子分别在路的哪一边？'],
+  story:['讲武堂旧址','你看这栋黄房子。很久以前，这里是一所学校。一个叫朱德的年轻人，从四川来到昆明，就在这里学怎么带兵。你能在地图上指出这所老学校吗？']
+};
+for (const button of document.querySelectorAll('[data-stop]')) {
+  button.addEventListener('click', () => {
+    const [title, copy] = details[button.dataset.stop];
+    document.querySelector('#title').textContent = title;
+    document.querySelector('#copy').textContent = copy;
+    preview.showModal();
+  });
+}
+</script>
+</html>

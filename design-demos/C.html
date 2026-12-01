@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>翠湖西路 · 我们走过的昆明</title>
+<style>
+  :root {
+    --ground: #181512;
+    --surface: #251e19;
+    --ink: #fff2e4;
+    --muted: #c5ab98;
+    --rule: #534034;
+    --copper: #ffad78;
+    --edge: clamp(18px, 6.15vw, 27px);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: var(--ink);
+    background: var(--ground);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--copper); text-underline-offset: .22em; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .shell {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 500px;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    padding: 0 var(--edge) 26px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 260px 210px at 99% 24%, #2f2218, transparent);
+  }
+  .brand {
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .05em;
+  }
+  .brand-name { display: flex; align-items: center; gap: 9px; }
+  .brand-mark { width: 23px; height: 23px; flex: none; color: var(--copper); }
+  .district { color: var(--muted); font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .hero { position: relative; padding: 30px 0 28px; }
+  .hero > :not(svg) { position: relative; }
+  .ripples {
+    width: 184px;
+    height: 174px;
+    position: absolute;
+    right: calc(var(--edge) * -1);
+    top: 0;
+    opacity: .68;
+    pointer-events: none;
+  }
+  .eyebrow { margin: 0; font-size: 12px; letter-spacing: .22em; font-weight: 600; color: var(--copper); }
+  h1 {
+    margin: 6px 0 14px -.055em;
+    font-size: clamp(50px, 14.9vw, 64px);
+    font-weight: 650;
+    line-height: 1.13;
+    letter-spacing: -.062em;
+  }
+  .theme {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    padding: 4px 8px;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--rule);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: .07em;
+  }
+  .theme::before { width: 4px; height: 4px; background: var(--copper); content: ""; transform: rotate(45deg); }
+  .route { border-top: 1px solid var(--rule); }
+  .route-head {
+    margin: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+  }
+  .route-head span:last-child { letter-spacing: .02em; }
+  .stops { margin: 0; padding: 0; list-style: none; }
+  .stops li { position: relative; }
+  .stops li:first-child::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: -28px;
+    left: 5px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--copper) 0 5px, transparent 5px 11px);
+    box-shadow: 0 0 10px #ff9a5273;
+    pointer-events: none;
+  }
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 57px minmax(0, 1fr) 25px;
+    align-items: start;
+    gap: 3px 9px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 0 22px;
+    border: 0;
+    text-align: left;
+    background: transparent;
+  }
+  .stop::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 18px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--copper);
+    border-radius: 50%;
+    background: var(--ground);
+    box-shadow: 0 0 10px #ff9a5273;
+  }
+  .story::before {
+    background: var(--copper);
+    box-shadow: 0 0 0 3px var(--ground), 0 0 0 4px #ffad7866, 0 0 14px #ff9a5273;
+  }
+  .stop:hover .stop-arrow, .stop:focus-visible .stop-arrow { color: var(--ground); background: var(--copper); }
+  .number {
+    grid-row: 1 / span 2;
+    color: var(--copper);
+    font: 400 51px/.9 "Helvetica Neue", sans-serif;
+    letter-spacing: -.1em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stop-copy { display: grid; gap: 5px; padding-top: 2px; }
+  .stop-name { font-size: 20px; line-height: 1.25; font-weight: 650; letter-spacing: -.035em; }
+  .stop-sub { color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .stop-arrow {
+    margin-top: 10px;
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    color: var(--copper);
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+  .stop-arrow svg { width: 12px; height: 12px; }
+  .stop.first { min-height: 63px; }
+  .stop-divider { margin: 13px 0 17px 22px; border: 0; border-top: 1px solid var(--rule); }
+  .stop-photo {
+    position: relative;
+    display: block;
+    grid-column: 2 / -1;
+    margin: 10px 0 0;
+    padding: 0;
+    overflow: hidden;
+    height: clamp(102px, 36vw, 158px);
+    border: 1px solid #89654c;
+    background: #3b2b1f;
+  }
+  .stop-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 53% 71%; filter: saturate(.82); }
+  .stop-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 60%, #140c075c);
+    pointer-events: none;
+  }
+  .photo-chip {
+    position: absolute;
+    z-index: 1;
+    right: 6px;
+    bottom: 6px;
+    padding: 3px 6px;
+    background: #201710;
+    color: var(--ink);
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+  .stop-prompt {
+    grid-column: 2 / -1;
+    margin: 7px 0 0;
+    color: var(--ink);
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 1.6;
+    font-weight: 500;
+    text-wrap: pretty;
+  }
+  .stop-prompt > span { display: inline-block; }
+  .dock { margin-top: auto; padding-top: 29px; }
+  .walk-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--rule);
+    padding: 13px 0 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .walk-status span:first-child { display: flex; align-items: center; gap: 8px; }
+  .walk-status span:first-child::before { content: ""; width: 15px; border-top: 2px dotted var(--muted); }
+  .primary {
+    width: 100%;
+    min-height: 53px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--copper);
+    border-radius: 2px;
+    background: var(--copper);
+    color: #21150e;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .primary:hover { background: #ffc19b; }
+  .primary svg { width: 21px; height: 18px; flex: none; }
+  dialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: min(100%, 500px);
+    max-width: none;
+    max-height: 90svh;
+    margin: 0 auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-top: 2px solid var(--copper);
+    color: var(--ink);
+    background: var(--surface);
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: #0e0907bc; }
+  .sheet { padding: 16px var(--edge) max(23px, env(safe-area-inset-bottom)); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sheet-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #8a6a55;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .sheet-close svg { width: 17px; height: 17px; }
+  .sheet h2 { font-size: 32px; line-height: 1.18; letter-spacing: -.04em; margin: 0 0 11px; }
+  .sheet-intro { margin: 0 0 15px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .sheet figure { margin: 0; }
+  .sheet img { width: 100%; display: block; }
+  .sheet .map { max-height: 312px; object-fit: contain; background: #edeee4; }
+  .sheet .detail-photo { max-height: 164px; object-fit: cover; object-position: 53% 71%; }
+  .sheet figcaption { color: var(--muted); font-size: 11px; line-height: 1.5; margin-top: 7px; }
+  .talk { border-top: 1px solid #785640; margin: 17px 0 0; padding-top: 14px; }
+  .talk h3 { margin: 0 0 6px; color: var(--copper); font-size: 13px; letter-spacing: .04em; }
+  .talk p { font-size: 15px; line-height: 1.65; margin: 0; text-wrap: pretty; }
+  .sources { color: var(--muted); margin: 15px 0 0; font-size: 11px; line-height: 1.6; }
+  .sheet .primary { margin-top: 18px; }
+  @media (max-width: 345px) {
+    .stop { grid-template-columns: 46px minmax(0, 1fr) 25px; gap: 3px 7px; padding-left: 17px; }
+    .stop-divider { margin-left: 17px; }
+    .number { font-size: 43px; }
+    .stop-name { font-size: 18px; }
+  }
+  @media (max-height: 740px) {
+    .shell { padding-bottom: 18px; }
+    .hero { padding-top: 23px; padding-bottom: 23px; }
+    .dock { padding-top: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="brand">
+    <span class="brand-name">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z" stroke="currentColor" stroke-width="1"/>
+        <path d="M6.5 14.4 10.1 10l2.6 2.5 4.8-5" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="10.1" cy="10" r="1.3" fill="currentColor"/>
+      </svg>
+      我们走过的昆明
+    </span>
+    <span class="district">昆明 · 五华</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="route-title">
+      <svg class="ripples" viewBox="0 0 184 174" fill="none" aria-hidden="true">
+        <g stroke="#a9714c" stroke-width=".65">
+          <path opacity=".5" d="M184 15c-37 1-47 9-65 29S93 62 67 74s-27 27-26 37-12 22-31 29"/>
+          <path opacity=".6" d="M184 25c-32 3-39 10-54 26S104 72 81 84s-25 21-24 30-10 22-26 31"/>
+          <path opacity=".7" d="M184 37c-21 3-30 9-42 22s-29 23-49 35-21 17-21 24-8 18-20 27"/>
+          <path opacity=".8" d="M184 49c-17 3-23 10-32 20s-30 25-47 36-19 14-19 21-4 13-12 21"/>
+          <path opacity=".9" d="M184 62c-10 3-16 10-23 18s-29 26-44 37-17 16-17 22-2 10-7 15"/>
+          <path d="M184 76c-6 3-10 7-14 13s-29 28-40 39-14 16-14 23-1 8-4 13"/>
+          <path d="M184 92c-10 14-35 36-42 45s-10 16-10 23-1 10-4 14"/>
+          <path d="M184 107c-14 14-25 26-31 37s-6 21-9 28"/>
+          <path d="M184 123c-16 19-20 29-23 48"/>
+        </g>
+      </svg>
+      <p class="eyebrow">本周散步</p>
+      <h1 id="route-title">翠湖西路</h1>
+      <span class="theme">建筑与人物</span>
+    </section>
+    <section class="route" aria-labelledby="route-guide">
+      <h2 class="route-head" id="route-guide"><span>步行示意</span><span>两处停留</span></h2>
+      <ol class="stops">
+        <li>
+          <button class="stop first" type="button" data-preview="first" aria-haspopup="dialog">
+            <span class="number" aria-hidden="true">01</span>
+            <span class="stop-copy">
+              <span class="stop-name">认一认翠湖西路</span>
+              <span class="stop-sub">先找找湖在哪一边</span>
+            </span>
+            <span class="stop-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M4 2.5 7.5 6 4 9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <hr class="stop-divider">
+        </li>
+        <li>
+          <button class="stop story" type="button" data-preview="story" aria-haspopup="dialog">
+            <span class="number" aria-hidden="true">02</span>
+            <span class="stop-copy">
+              <span class="stop-name">讲武堂旧址</span>
+              <span class="stop-sub">翠湖西路 22 号</span>
+            </span>
+            <span class="stop-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M4 2.5 7.5 6 4 9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="stop-photo">
+              <img src="academy.jpg" alt="讲武堂的黄色墙面与拱门">
+              <span class="photo-chip">讲给孩子听</span>
+            </span>
+            <span class="stop-prompt"><span>湖边这栋黄房子，</span><span>以前是做什么的？</span></span>
+          </button>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="dock">
+    <div class="walk-status"><span>已走路段</span><span>还没有记录</span></div>
+    <button class="primary" type="button" data-preview="route" aria-haspopup="dialog">
+      预览这次散步
+      <svg viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M2 9h17M13 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </footer>
+</div>
+
+<dialog aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="eyebrow" id="sheet-kicker"></span>
+      <button class="sheet-close" type="button" aria-label="关闭预览" autofocus>
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m3.5 3.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-content"></div>
+  </div>
+</dialog>
+<template id="route">
+  <h2 id="sheet-title">这次怎么走</h2>
+  <p class="sheet-intro">从翠湖西路北段出发，沿西岸走到讲武堂，接着向南走到云南省科技馆附近。</p>
+  <figure>
+    <img class="map" src="map.svg" alt="翠湖西路步行地图，路线从北段沿翠湖西岸向南，经讲武堂旧址，到云南省科技馆附近">
+    <figcaption>青色虚线为计划路线 · 地图数据 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a></figcaption>
+  </figure>
+  <button class="primary" type="button" data-preview="story">
+    看看讲武堂的故事
+    <svg viewBox="0 0 22 18" fill="none" aria-hidden="true"><path d="M2 9h17M13 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</template>
+<template id="first">
+  <h2 id="sheet-title">认一认翠湖西路</h2>
+  <p class="sheet-intro">在翠湖西路北段，先停一停。沿路往南走，就能到讲武堂。</p>
+  <div class="talk">
+    <h3>现场可以这么说</h3>
+    <p>「你能指给我看，湖在哪一边吗？我们沿着湖边这条路走，去找一栋黄房子。」</p>
+  </div>
+</template>
+<template id="story">
+  <h2 id="sheet-title">讲武堂旧址</h2>
+  <p class="sheet-intro">翠湖西路 22 号 · 与翠湖公园隔路相望</p>
+  <figure>
+    <img class="detail-photo" src="academy.jpg" alt="云南陆军讲武堂旧址的黄墙与门楼">
+    <figcaption>摄影 <a href="https://commons.wikimedia.org/wiki/File:2025-02-05_Yunnan_Military_Academy_%E9%9B%B2%E5%8D%97%E9%99%B8%E8%BB%8D%E8%AC%9B%E6%AD%A6%E5%A0%82_17.jpg" target="_blank" rel="noopener">源義信</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 裁切展示</figcaption>
+  </figure>
+  <div class="talk">
+    <h3>现场可以这么说</h3>
+    <p>「你看，那栋黄房子以前是一所学校。有个叫朱德的年轻人，从很远的四川来到昆明，在这儿上过学。你能找到黄房子的门吗？」</p>
+  </div>
+  <div class="talk">
+    <h3>家长备课</h3>
+    <p>云南陆军讲武堂于 1909 年开学，是一所军事学校。</p>
+  </div>
+  <p class="sources">资料来源 · <a href="https://www.yunnanmilitaryacademymuseum.com/intro" target="_blank" rel="noopener">讲武堂历史博物馆</a> · <a href="https://www.ynrd.gov.cn/html/2021/bainiandangshi_0621/12886.html" target="_blank" rel="noopener">云南人大网</a></p>
+</template>
+<script>
+  const preview = document.querySelector('dialog');
+  const content = preview.querySelector('.sheet-content');
+  const close = preview.querySelector('.sheet-close');
+  const kicker = preview.querySelector('#sheet-kicker');
+  const labels = { route: '翠湖西路', first: '第 01 站', story: '第 02 站' };
+  let trigger;
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-preview]');
+    if (!button) return;
+
+    const section = button.dataset.preview;
+    kicker.textContent = labels[section];
+    content.replaceChildren(document.getElementById(section).content.cloneNode(true));
+
+    if (!preview.open) {
+      trigger = button;
+      preview.showModal();
+    }
+    preview.scrollTop = 0;
+    close.focus({ preventScroll: true });
+  });
+
+  close.addEventListener('click', () => preview.close());
+  preview.addEventListener('click', (event) => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
+</script>
+</body>
+</html>
